@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe 82 — Best Cafe In Ballygunge, Kolkata | Specialty Coffee, Cuisine & Shisha</title>
+    <meta name="description" content="Chic cafe in Ballygunge, Kolkata with a cozy, luxurious atmosphere, soothing music, serving premium coffee, diverse global & Indian food, and shisha.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: '#2C1E16',
+                        roast: '#3D2B20',
+                        terracotta: '#C86D51',
+                        terracottaDark: '#A8553C',
+                        latte: '#FAF6F0',
+                        cream: '#F3ECE1',
+                        gold: '#D4A373',
+                        goldLight: '#E6C29F',
+                        whatsapp: '#25D366',
+                        whatsappDark: '#1EBE5D'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'warm': '0 10px 30px -5px rgba(44, 30, 22, 0.08)',
+                        'warm-lg': '0 20px 40px -10px rgba(44, 30, 22, 0.14)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom warm scrollbar & subtle animations */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF6F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A373;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #C86D51;
+        }
+
+        .glass-nav {
+            background: rgba(250, 246, 240, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(44, 30, 22, 0.88) 0%, rgba(44, 30, 22, 0.68) 55%, rgba(61, 43, 32, 0.82) 100%);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            70% { transform: scale(1.15); opacity: 0; }
+            100% { transform: scale(0.95); opacity: 0; }
+        }
+        .wa-pulse::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 9999px;
+            background-color: #25D366;
+            z-index: -1;
+            animation: pulse-ring 2.2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-latte text-espresso font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+
+    <!-- Main Sticky Navigation Header (Clean & Uncluttered) -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-espresso/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-espresso text-gold flex items-center justify-center font-serif text-lg font-bold shadow-sm group-hover:bg-terracotta group-hover:text-white transition-colors">
+                        82
+                    </div>
+                    <div>
+                        <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso leading-none">
+                            Cafe 82
+                        </span>
+                        <span class="block text-[10px] uppercase tracking-[0.2em] text-terracotta font-semibold mt-1">
+                            Ballygunge • Kolkata
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-espresso/80">
+                    <a href="#about" class="hover:text-terracotta transition">Our Vibe</a>
+                    <a href="#menu" class="hover:text-terracotta transition">Menu</a>
+                    <a href="#reviews" class="hover:text-terracotta transition">Reviews</a>
+                    <a href="#reserve" class="hover:text-terracotta transition">Reserve</a>
+                    <a href="#location" class="hover:text-terracotta transition">Contact</a>
+                </nav>
+
+                <!-- Desktop Action Buttons -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <!-- Call Now Button (Shows Number Clearly) -->
+                    <button onclick="openCallModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-espresso/15 bg-white/80 hover:bg-espresso hover:text-white text-espresso text-sm font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-phone text-terracotta text-xs"></i>
+                        <span>033 3582 1678</span>
+                    </button>
+
+                    <!-- Order Bag Trigger -->
+                    <button onclick="openOrderDrawer()" class="relative p-2.5 rounded-xl bg-cream hover:bg-gold/25 text-espresso transition border border-espresso/10 cursor-pointer" title="Your WhatsApp Order List">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span id="nav-cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-terracotta text-white text-[11px] font-bold flex items-center justify-center shadow">
+                            0
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Mobile Right Controls -->
+                <div class="flex sm:hidden items-center gap-2">
+                    <button onclick="openCallModal()" class="p-2.5 rounded-xl bg-espresso text-gold" aria-label="Call Cafe 82">
+                        <i class="fa-solid fa-phone text-sm"></i>
+                    </button>
+                    <button onclick="openOrderDrawer()" class="relative p-2.5 rounded-xl bg-cream text-espresso border border-espresso/10" aria-label="Order List">
+                        <i class="fa-solid fa-bag-shopping text-sm"></i>
+                        <span id="mobile-cart-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-terracotta text-white text-[10px] font-bold flex items-center justify-center">0</span>
+                    </button>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-cream text-espresso border border-espresso/10" aria-label="Open Menu">
+                        <i class="fa-solid fa-bars text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-latte border-t border-espresso/10 px-4 pt-3 pb-6 space-y-2 shadow-warm-lg">
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium text-sm">Our Vibe</a>
+            <a href="#menu" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium text-sm">Menu</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium text-sm">Reviews</a>
+            <a href="#reserve" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium text-sm">Reserve</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium text-sm">Contact</a>
+            <div class="pt-3 border-t border-espresso/10 grid grid-cols-2 gap-2.5">
+                <button onclick="toggleMobileMenu(); openCallModal();" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-espresso text-white font-semibold text-xs">
+                    <i class="fa-solid fa-phone text-gold"></i> 033 3582 1678
+                </button>
+                <button onclick="toggleMobileMenu(); toggleWhatsAppWidget(true);" class="flex items-center justify-center gap-2 py-3 px-3 rounded-xl bg-whatsapp text-white font-semibold text-xs">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pure, Ultra-Minimal Editorial Hero Section -->
+    <section class="relative min-h-[82vh] flex items-center justify-center overflow-hidden">
+        <!-- Warm Ambient Background Image with Fallback -->
+        <img 
+            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1920&q=80" 
+            onerror="this.src='https://placehold.co/1920x1080/2C1E16/D4A373?text=Cafe+82+Ballygunge'"
+            alt="Cafe 82 Warm Cozy Interior in Ballygunge" 
+            class="absolute inset-0 w-full h-full object-cover object-center"
+        >
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center text-cream space-y-6">
+            <p class="text-xs sm:text-sm uppercase tracking-[0.28em] text-goldLight font-semibold">
+                Ballygunge • Kolkata
+            </p>
+
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.1] tracking-tight text-white">
+                Cafe 82 — <span class="text-gold italic font-normal">Best Cafe</span> In Ballygunge
+            </h1>
+
+            <p class="text-base sm:text-lg text-cream/90 max-w-xl mx-auto leading-relaxed font-light">
+                Artisanal coffee, wood-fired global cuisine, and herbal shisha in a warm, intimate sanctuary.
+            </p>
+
+            <!-- Two Clean Minimal CTAs -->
+            <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+                <a href="#reserve" class="px-8 py-4 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm sm:text-base transition shadow-warm-lg">
+                    Reserve a Table
+                </a>
+
+                <a href="#menu" class="px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-gold/45 text-white font-semibold text-sm sm:text-base transition">
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Vibe / About Section -->
+    <section id="about" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+            <!-- Image Collage -->
+            <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+                <div class="space-y-4">
+                    <img 
+                        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.src='https://placehold.co/600x750/3D2B20/FAF6F0?text=Artisanal+Coffee'"
+                        alt="Specialty Vietnamese & Cappuccino Coffee at Cafe 82" 
+                        class="w-full h-64 sm:h-72 object-cover rounded-3xl shadow-warm"
+                    >
+                    <div class="bg-espresso text-cream p-6 rounded-3xl shadow-warm">
+                        <p class="font-serif text-3xl font-bold text-gold">4.4 ★</p>
+                        <p class="text-sm text-cream/85 mt-1">Loved by <strong class="text-white">302+ guests</strong> in Ballygunge for food, coffee & warm hospitality.</p>
+                    </div>
+                </div>
+                <div class="space-y-4 pt-6">
+                    <div class="bg-cream border border-gold/30 p-6 rounded-3xl shadow-warm">
+                        <i class="fa-solid fa-music text-terracotta text-2xl mb-2"></i>
+                        <h3 class="font-serif text-lg font-bold text-espresso">Soothing Ambience</h3>
+                        <p class="text-xs sm:text-sm text-espresso/75 mt-1">Warm lighting, plush seating, curated acoustic playlists, and a dedicated shisha lounge.</p>
+                    </div>
+                    <img 
+                        src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" 
+                        onerror="this.src='https://placehold.co/600x750/C86D51/FAF6F0?text=Wood+Fired+Pizza'"
+                        alt="Artisanal Pizza at Cafe 82" 
+                        class="w-full h-64 sm:h-72 object-cover rounded-3xl shadow-warm"
+                    >
+                </div>
+            </div>
+
+            <!-- Editorial Copy -->
+            <div class="lg:col-span-6 space-y-6">
+                <span class="inline-block text-xs uppercase tracking-[0.2em] text-terracotta font-bold">
+                    Welcome to Cafe 82
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso leading-tight">
+                    Where Cozy Luxury Meets Culinary Craft in Ballygunge
+                </h2>
+                <p class="text-espresso/80 text-base sm:text-lg leading-relaxed">
+                    Tucked away on Pankaj Mullick Sarani, <strong>Cafe 82</strong> is designed as an intimate retreat from Kolkata's bustling rhythm. Whether you're dropping in at 11 AM for a velvety Cappuccino and Superfood Quinoa Bowl, or unwinding in the evening with friends over Turkish Boat Pizzas and smooth herbal shisha, every detail is crafted for comfort.
+                </p>
+
+                <div class="grid sm:grid-cols-3 gap-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-cream/80 border border-espresso/10">
+                        <i class="fa-solid fa-mug-hot text-terracotta text-xl mb-2"></i>
+                        <h4 class="font-serif font-bold text-espresso">Craft Coffee</h4>
+                        <p class="text-xs text-espresso/70 mt-1">Vietnamese drip, rich cappuccinos & cold brews.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream/80 border border-espresso/10">
+                        <i class="fa-solid fa-utensils text-terracotta text-xl mb-2"></i>
+                        <h4 class="font-serif font-bold text-espresso">Global & Local</h4>
+                        <p class="text-xs text-espresso/70 mt-1">From Calcutta Bhetki classics to Italian pastas.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-cream/80 border border-espresso/10">
+                        <i class="fa-solid fa-wind text-terracotta text-xl mb-2"></i>
+                        <h4 class="font-serif font-bold text-espresso">Artisanal Shisha</h4>
+                        <p class="text-xs text-espresso/70 mt-1">Curated blends served in a chic lounge setting.</p>
+                    </div>
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center gap-4">
+                    <a href="#menu" class="px-6 py-3.5 rounded-xl bg-espresso hover:bg-roast text-white font-semibold text-sm transition shadow-md">
+                        Explore Full Menu
+                    </a>
+                    <button onclick="openCallModal()" class="px-6 py-3.5 rounded-xl border border-espresso/25 hover:border-terracotta text-espresso font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-phone text-terracotta"></i>
+                        <span>Call 033 3582 1678</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="py-20 bg-cream/75 border-y border-espresso/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Curated Flavors • ₹400–1,400 Per Person</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso">
+                    Signature Menu & Shisha Lounge
+                </h2>
+                <p class="text-sm sm:text-base text-espresso/75">
+                    Add your favorite dishes to your order list and send them directly to Cafe 82's WhatsApp for quick takeaway or table pre-ordering.
+                </p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div id="menu-tabs" class="mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                <button onclick="filterMenu('all')" data-cat="all" class="menu-tab active px-5 py-2.5 rounded-full text-sm font-semibold transition bg-espresso text-white shadow-sm cursor-pointer">
+                    All Highlights
+                </button>
+                <button onclick="filterMenu('pizzas')" data-cat="pizzas" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-espresso hover:bg-gold/20 border border-espresso/10 cursor-pointer">
+                    Artisanal Pizzas
+                </button>
+                <button onclick="filterMenu('mains')" data-cat="mains" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-espresso hover:bg-gold/20 border border-espresso/10 cursor-pointer">
+                    Mains & Pasta
+                </button>
+                <button onclick="filterMenu('bowls')" data-cat="bowls" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-espresso hover:bg-gold/20 border border-espresso/10 cursor-pointer">
+                    Small Plates & Bowls
+                </button>
+                <button onclick="filterMenu('coffee')" data-cat="coffee" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-espresso hover:bg-gold/20 border border-espresso/10 cursor-pointer">
+                    Specialty Coffee
+                </button>
+                <button onclick="filterMenu('desserts')" data-cat="desserts" class="menu-tab px-5 py-2.5 rounded-full text-sm font-semibold transition bg-white text-espresso hover:bg-gold/20 border border-espresso/10 cursor-pointer">
+                    Desserts & Shisha
+                </button>
+            </div>
+
+            <!-- Menu Cards Grid -->
+            <div id="menu-grid" class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated dynamically via JS for interactive cart & filtering -->
+            </div>
+
+            <!-- Bottom Menu Action Banner -->
+            <div class="mt-12 bg-espresso rounded-3xl p-6 sm:p-8 text-cream flex flex-col md:flex-row items-center justify-between gap-6 shadow-warm-lg">
+                <div class="space-y-1 text-center md:text-left">
+                    <h3 class="font-serif text-2xl font-bold text-gold">Craving something specific or customizing your Shisha?</h3>
+                    <p class="text-sm text-cream/80">Chat directly with our Ballygunge team on WhatsApp or call us to ask about today's chef specials.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                    <button onclick="openOrderDrawer()" class="px-5 py-3 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>View Selected Items (<span id="banner-cart-count">0</span>)</span>
+                    </button>
+                    <button onclick="openCallModal()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-gold/40 font-semibold text-sm transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span>033 3582 1678</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews & Social Proof Section -->
+    <section id="reviews" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Guest Love</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso mt-2">
+                    Rated 4.4★ by 302 Guests
+                </h2>
+                <p class="text-espresso/75 mt-2 max-w-2xl text-sm sm:text-base">
+                    Guests consistently highlight our Farmhouse Pizza, Calcutta Fish & Chips, soothing music, and attentive hospitality.
+                </p>
+            </div>
+
+            <!-- Rating Breakdown Pill Card -->
+            <div class="bg-cream border border-gold/30 rounded-2xl p-5 flex items-center gap-5 shadow-warm">
+                <div class="text-center pr-5 border-r border-espresso/15">
+                    <div class="font-serif text-4xl font-bold text-espresso">4.4</div>
+                    <div class="text-gold text-sm mt-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="text-[11px] text-espresso/60 mt-1">302 Reviews</div>
+                </div>
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex items-center gap-2">
+                        <span class="w-16 font-medium">Ambience</span>
+                        <div class="w-24 h-2 bg-espresso/10 rounded-full overflow-hidden"><div class="bg-terracotta h-full w-[94%]"></div></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-16 font-medium">Food & Coffee</span>
+                        <div class="w-24 h-2 bg-espresso/10 rounded-full overflow-hidden"><div class="bg-terracotta h-full w-[90%]"></div></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-16 font-medium">Hospitality</span>
+                        <div class="w-24 h-2 bg-espresso/10 rounded-full overflow-hidden"><div class="bg-terracotta h-full w-[92%]"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials Grid -->
+        <div class="grid md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="bg-white rounded-3xl p-7 shadow-warm border border-espresso/10 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between text-gold mb-4">
+                        <div class="flex gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cream text-espresso/75">Google Review</span>
+                    </div>
+                    <p class="font-serif italic text-lg text-espresso leading-relaxed">
+                        "Place is an absolute vibe, amazing food, Shisha, ambience."
+                    </p>
+                    <p class="text-sm text-espresso/70 mt-3">
+                        Loved the cozy corners and soothing music. Definitely one of the finest hangout spots in Ballygunge.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-espresso/10 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta font-bold flex items-center justify-center">R</div>
+                    <div>
+                        <p class="text-sm font-bold text-espresso">Rohan Chatterjee</p>
+                        <p class="text-xs text-espresso/60">Local Guide • Kolkata</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-white rounded-3xl p-7 shadow-warm border border-espresso/10 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between text-gold mb-4">
+                        <div class="flex gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cream text-espresso/75">Google Review</span>
+                    </div>
+                    <p class="font-serif italic text-lg text-espresso leading-relaxed">
+                        "Super tasty foods are available. Well behaved staff. Great ambiance."
+                    </p>
+                    <p class="text-sm text-espresso/70 mt-3">
+                        The staff made us feel so welcome! Their Farm House Pizza and Vietnamese Coffee are a must-try.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-espresso/10 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-espresso text-gold font-bold flex items-center justify-center">S</div>
+                    <div>
+                        <p class="text-sm font-bold text-espresso">Sneha Mukherjee</p>
+                        <p class="text-xs text-espresso/60">Verified Diner</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-white rounded-3xl p-7 shadow-warm border border-espresso/10 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between text-gold mb-4">
+                        <div class="flex gap-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cream text-espresso/75">Highlight</span>
+                    </div>
+                    <p class="font-serif italic text-lg text-espresso leading-relaxed">
+                        "Delicious food, coffee, and shisha — especially the Farmhouse Pizza and Calcutta Bhetki Fish & Chips."
+                    </p>
+                    <p class="text-sm text-espresso/70 mt-3">
+                        Luxurious yet cozy atmosphere with top-notch service from friendly and attentive staff.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-espresso/10 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold/30 text-espresso font-bold flex items-center justify-center">A</div>
+                    <div>
+                        <p class="text-sm font-bold text-espresso">Arjun Kapoor</p>
+                        <p class="text-xs text-espresso/60">Ballygunge Regular</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation & Direct WhatsApp Concierge Section -->
+    <section id="reserve" class="py-20 bg-espresso text-cream relative overflow-hidden">
+        <!-- Decorative warm glow -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracotta/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-gold/15 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                <!-- Left Info & Phone Card -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs uppercase tracking-[0.2em] text-gold font-bold">Table Reservations & Inquiries</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                        Book Your Table or Message Us on WhatsApp
+                    </h2>
+                    <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+                        Fill out your preferred date, time, seating area, or custom message. Clicking send will open WhatsApp with your formatted message ready to go directly to Cafe 82.
+                    </p>
+
+                    <!-- Direct Call Display Card -->
+                    <div class="bg-roast/90 border border-gold/30 rounded-3xl p-6 space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone-volume"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs uppercase tracking-wider text-goldLight font-semibold">Direct Reservation Desk</p>
+                                <a href="tel:+913335821678" onclick="openCallModal()" class="font-serif text-2xl sm:text-3xl font-bold text-white hover:text-gold transition block mt-0.5">
+                                    033 3582 1678
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2.5 pt-2">
+                            <a href="tel:+913335821678" class="flex-1 text-center py-2.5 px-4 rounded-xl bg-white text-espresso hover:bg-goldLight font-semibold text-xs sm:text-sm transition">
+                                <i class="fa-solid fa-phone mr-1.5 text-terracotta"></i> Dial Now
+                            </a>
+                            <button onclick="copyPhoneNumber()" class="py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+                                <i class="fa-regular fa-copy mr-1.5"></i> Copy Number
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 text-sm text-cream/85 pt-2">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-regular fa-clock text-gold mt-1"></i>
+                            <div>
+                                <strong class="text-white block">Opening Hours</strong>
+                                <span>Opens Daily at 11:00 AM • Lunch, Coffee & Late Evening Shisha</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-terracotta mt-1"></i>
+                            <div>
+                                <strong class="text-white block">Ballygunge Address</strong>
+                                <span>60B, Pankaj Mullick Sarani, Ballygunge, Kolkata, West Bengal 700029</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Reservation & WhatsApp Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-latte text-espresso rounded-3xl p-6 sm:p-10 shadow-warm-lg border border-gold/30">
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-espresso/10">
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-espresso">WhatsApp Reservation & Message</h3>
+                                <p class="text-xs sm:text-sm text-espresso/70 mt-0.5">Sends directly to Cafe 82 (+91 33 3582 1678)</p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-whatsapp/15 text-whatsappDark text-xs font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-whatsapp"></span> Instant WhatsApp
+                            </span>
+                        </div>
+
+                        <form id="reservation-form" onsubmit="submitReservationWhatsApp(event)" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-1.5">Full Name *</label>
+                                    <input type="text" id="res-name" required placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 focus:outline-none focus:border-terracotta text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-1.5">Your Contact Number *</label>
+                                    <input type="tel" id="res-phone" required placeholder="e.g., 98300 XXXXX" class="w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 focus:outline-none focus:border-terracotta text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-1.5">Date *</label>
+                                    <input type="date" id="res-date" required class="w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 focus:outline-none focus:border-terracotta text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-1.5">Time *</label>
+                                    <select id="res-time" class="w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 focus:outline-none focus:border-terracotta text-sm">
+                                        <option value="11:30 AM (Brunch / Coffee)">11:30 AM</option>
+                                        <option value="1:30 PM (Lunch)">1:30 PM</option>
+                                        <option value="4:30 PM (Evening Coffee)">4:30 PM</option>
+                                        <option value="7:30 PM (Dinner & Shisha)" selected>7:30 PM</option>
+                                        <option value="9:00 PM (Late Evening)">9:00 PM</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-1.5">Number of Guests</label>
+                                    <select id="res-guests" class="w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 focus:outline-none focus:border-terracotta text-sm">
+                                        <option value="2 People">2 People</option>
+                                        <option value="3 People">3 People</option>
+                                        <option value="4 People" selected>4 People</option>
+                                        <option value="6 People">6 People</option>
+                                        <option value="8+ People (Celebration)">8+ People</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-1.5">Seating & Experience Preference</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="seating" value="Cozy Indoor Cafe" checked class="peer sr-only">
+                                        <div class="p-3 rounded-xl bg-white border border-espresso/15 peer-checked:border-terracotta peer-checked:bg-terracotta/10 text-center text-xs font-semibold transition">
+                                            <i class="fa-solid fa-couch text-terracotta block text-base mb-1"></i>
+                                            Cozy Indoor Cafe
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="seating" value="Shisha Lounge Zone" class="peer sr-only">
+                                        <div class="p-3 rounded-xl bg-white border border-espresso/15 peer-checked:border-terracotta peer-checked:bg-terracotta/10 text-center text-xs font-semibold transition">
+                                            <i class="fa-solid fa-wind text-terracotta block text-base mb-1"></i>
+                                            Shisha Lounge
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="seating" value="Takeaway / Pre-Order" class="peer sr-only">
+                                        <div class="p-3 rounded-xl bg-white border border-espresso/15 peer-checked:border-terracotta peer-checked:bg-terracotta/10 text-center text-xs font-semibold transition">
+                                            <i class="fa-solid fa-bag-shopping text-terracotta block text-base mb-1"></i>
+                                            Takeaway Inquiry
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-espresso/75 mb-1.5">Your Message / Special Request</label>
+                                <textarea id="res-notes" rows="3" placeholder="Write any message here (e.g., birthday setup, corner table, shisha flavor inquiry, or dish pre-order)..." class="w-full px-4 py-3 rounded-xl bg-white border border-espresso/15 focus:outline-none focus:border-terracotta text-sm resize-none"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                                <button type="submit" class="flex-1 py-4 px-6 rounded-2xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition shadow-lg cursor-pointer">
+                                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                                    <span>Send Message on WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="openCallModal()" class="py-4 px-6 rounded-2xl bg-espresso hover:bg-roast text-white font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                                    <i class="fa-solid fa-phone text-gold"></i>
+                                    <span>Call 033 3582 1678</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location, Map & Directions Section -->
+    <section id="location" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-cream rounded-3xl overflow-hidden shadow-warm border border-espresso/10 grid lg:grid-cols-12">
+            <!-- Details Column -->
+            <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <span class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Find Us in Kolkata</span>
+                    <h2 class="font-serif text-3xl font-bold text-espresso">Visit Cafe 82</h2>
+                    <p class="text-sm text-espresso/75 leading-relaxed">
+                        Conveniently located in Ballygunge on Pankaj Mullick Sarani. Drop in for coffee, lunch, dinner, or evening shisha.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-espresso">Address</h4>
+                                <p class="text-sm text-espresso/80 mt-0.5">60B, Pankaj Mullick Sarani, Ballygunge, Kolkata, West Bengal 700029</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-espresso">Hours & Pricing</h4>
+                                <p class="text-sm text-espresso/80 mt-0.5">Opens at 11:00 AM Daily • ₹400–1,400 per person</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm text-espresso">Phone & WhatsApp</h4>
+                                <button onclick="openCallModal()" class="text-base font-bold text-terracotta hover:underline mt-0.5 cursor-pointer">
+                                    033 3582 1678
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 flex flex-wrap gap-3">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Cafe+82+60B+Pankaj+Mullick+Sarani+Ballygunge+Kolkata+700029" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-xl bg-espresso hover:bg-roast text-white font-semibold text-sm text-center transition shadow">
+                        <i class="fa-solid fa-diamond-turn-right mr-1.5 text-gold"></i> Get Directions
+                    </a>
+                    <button onclick="shareCafe()" class="py-3.5 px-4 rounded-xl bg-white hover:bg-gold/20 text-espresso border border-espresso/15 font-semibold text-sm transition cursor-pointer" title="Share Cafe 82">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Map Visual Card -->
+            <div class="lg:col-span-7 min-h-[340px] relative bg-espresso/10">
+                <iframe 
+                    title="Map of Cafe 82 - Best Cafe In Ballygunge"
+                    src="https://maps.google.com/maps?q=60B,%20Pankaj%20Mullick%20Sarani,%20Ballygunge,%20Kolkata,%20West%20Bengal%20700029&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    class="w-full h-full min-h-[340px] border-0"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-espresso text-cream pt-16 pb-24 sm:pb-12 border-t border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center font-serif text-lg font-bold">82</div>
+                        <span class="font-serif text-2xl font-bold text-white">Cafe 82</span>
+                    </div>
+                    <p class="text-sm text-cream/75 leading-relaxed">
+                        Best Cafe In Ballygunge — Serving artisanal coffee, global plates, Calcutta classics, and premium shisha in a cozy, chic setting.
+                    </p>
+                    <div class="text-xs text-goldLight font-medium">
+                        ★ 4.4 Rating (302 Google Reviews) • ₹400–1,400
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80">
+                        <li><a href="#about" class="hover:text-gold transition">Our Story & Vibe</a></li>
+                        <li><a href="#menu" class="hover:text-gold transition">Signature Menu</a></li>
+                        <li><a href="#reviews" class="hover:text-gold transition">Guest Reviews</a></li>
+                        <li><a href="#reserve" class="hover:text-gold transition">Reserve a Table</a></li>
+                        <li><a href="#location" class="hover:text-gold transition">Location & Directions</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-gold mb-4">Menu Favorites</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/80">
+                        <li>Chipotle Paneer & Farm House Pizza</li>
+                        <li>Turkish Pizza Boat Shape</li>
+                        <li>Calcutta Fish & Chips Bhetki</li>
+                        <li>Vietnamese & Cappuccino Coffee</li>
+                        <li>Brownie with Ice Cream & Shisha</li>
+                    </ul>
+                </div>
+
+                <div class="space-y-4">
+                    <h4 class="font-serif text-lg font-bold text-gold">Contact & Bookings</h4>
+                    <p class="text-sm text-cream/80">
+                        60B, Pankaj Mullick Sarani, Ballygunge, Kolkata 700029
+                    </p>
+                    <div class="space-y-2">
+                        <button onclick="openCallModal()" class="w-full py-2.5 px-4 rounded-xl bg-roast border border-gold/30 hover:border-gold text-left flex items-center justify-between text-sm font-semibold text-white transition cursor-pointer">
+                            <span><i class="fa-solid fa-phone text-terracotta mr-2"></i> 033 3582 1678</span>
+                            <span class="text-xs text-gold">Call</span>
+                        </button>
+                        <button onclick="toggleWhatsAppWidget(true)" class="w-full py-2.5 px-4 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white flex items-center justify-between text-sm font-semibold transition cursor-pointer">
+                            <span><i class="fa-brands fa-whatsapp mr-2 text-base"></i> WhatsApp Chat</span>
+                            <span class="text-xs">Message</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+                <p>© 2026 Cafe 82 — Best Cafe In Ballygunge, Kolkata. All rights reserved.</p>
+                <p>Opens Daily at 11:00 AM • Reservations: 033 3582 1678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Bottom-Right WhatsApp Interactive Chat Widget -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Expandable WhatsApp Chat Box -->
+        <div id="wa-chat-box" class="hidden mb-3 w-[330px] sm:w-[360px] bg-latte rounded-3xl shadow-warm-lg border border-espresso/15 overflow-hidden transition-all">
+            <!-- Header -->
+            <div class="bg-[#075E54] text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gold text-espresso font-serif font-bold flex items-center justify-center text-base">
+                        82
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm leading-tight">Cafe 82 Ballygunge</h4>
+                        <p class="text-[11px] text-white/80 flex items-center gap-1.5 mt-0.5">
+                            <span class="w-2 h-2 rounded-full bg-whatsapp"></span> +91 33 3582 1678
+                        </p>
+                    </div>
+                </div>
+                <button onclick="toggleWhatsAppWidget(false)" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center text-white cursor-pointer" aria-label="Close WhatsApp Chat">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Chat Body -->
+            <div class="p-4 bg-[#EFEAE2] space-y-3 max-h-64 overflow-y-auto text-sm">
+                <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-sm text-espresso text-xs sm:text-sm leading-relaxed">
+                    👋 Welcome to <strong>Cafe 82 - Best Cafe In Ballygunge</strong>!
+                    <br><br>
+                    Type your message below (table reservation, menu query, or shisha booking) and it will open directly in our WhatsApp chat.
+                </div>
+
+                <!-- Quick Prompt Chips -->
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="fillQuickWa('Hi Cafe 82! I would like to reserve a table for today.')" class="text-[11px] bg-white hover:bg-cream text-espresso px-2.5 py-1.5 rounded-full border border-espresso/10 shadow-sm cursor-pointer">
+                        🪑 Reserve a table
+                    </button>
+                    <button type="button" onclick="fillQuickWa('Hi Cafe 82! Are shisha tables available right now?')" class="text-[11px] bg-white hover:bg-cream text-espresso px-2.5 py-1.5 rounded-full border border-espresso/10 shadow-sm cursor-pointer">
+                        💨 Shisha availability
+                    </button>
+                    <button type="button" onclick="fillQuickWa('Hi Cafe 82! I want to place a takeaway order.')" class="text-[11px] bg-white hover:bg-cream text-espresso px-2.5 py-1.5 rounded-full border border-espresso/10 shadow-sm cursor-pointer">
+                        🍕 Takeaway order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Message Input Footer -->
+            <form onsubmit="sendFloatingWhatsApp(event)" class="p-3 bg-white border-t border-espresso/10 flex items-center gap-2">
+                <input type="text" id="floating-wa-input" required placeholder="Write a message to Cafe 82..." class="flex-1 px-3.5 py-2.5 rounded-full bg-cream/70 border border-espresso/15 focus:outline-none focus:border-whatsapp text-xs sm:text-sm text-espresso">
+                <button type="submit" class="w-10 h-10 rounded-full bg-whatsapp hover:bg-whatsappDark text-white flex items-center justify-center shrink-0 shadow cursor-pointer" title="Send via WhatsApp">
+                    <i class="fa-solid fa-paper-plane text-sm"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating WhatsApp Trigger Button -->
+        <button onclick="toggleWhatsAppWidget()" class="wa-pulse relative flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm shadow-warm-lg transition transform hover:scale-105 cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span class="hidden sm:inline">WhatsApp Cafe 82</span>
+        </button>
+    </div>
+
+    <!-- Call Modal (Displays Number Clearly + Direct Tel Link + Copy Option) -->
+    <div id="call-modal" class="hidden fixed inset-0 z-50 bg-espresso/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-latte rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-warm-lg border border-gold/40 text-center space-y-5 relative">
+            <button onclick="closeCallModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-cream hover:bg-espresso hover:text-white text-espresso flex items-center justify-center transition cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-16 h-16 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-3xl mx-auto">
+                <i class="fa-solid fa-phone-volume"></i>
+            </div>
+
+            <div>
+                <span class="text-xs uppercase tracking-widest text-terracotta font-bold">Cafe 82 Ballygunge</span>
+                <h3 class="font-serif text-2xl font-bold text-espresso mt-1">Call for Reservations & Orders</h3>
+                <p class="text-xs sm:text-sm text-espresso/70 mt-1">Open Daily from 11:00 AM • 60B, Pankaj Mullick Sarani</p>
+            </div>
+
+            <!-- Prominent Phone Number Display Box -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-gold/50 shadow-inner">
+                <p class="text-[11px] uppercase tracking-wider text-espresso/60 font-semibold">Official Cafe Number</p>
+                <p id="display-phone-number" class="font-serif text-3xl sm:text-4xl font-bold text-espresso tracking-wide mt-1 select-all">
+                    033 3582 1678
+                </p>
+                <p class="text-xs text-espresso/60 mt-1">International format: +91 33 3582 1678</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <a href="tel:+913335821678" class="py-3.5 px-4 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Now</span>
+                </a>
+                <button onclick="copyPhoneNumber()" class="py-3.5 px-4 rounded-xl bg-espresso hover:bg-roast text-white font-bold text-sm flex items-center justify-center gap-2 transition cursor-pointer">
+                    <i class="fa-regular fa-copy text-gold"></i>
+                    <span>Copy Number</span>
+                </button>
+            </div>
+
+            <button onclick="closeCallModal(); toggleWhatsAppWidget(true);" class="w-full py-2.5 text-xs font-semibold text-whatsappDark hover:underline flex items-center justify-center gap-1.5 cursor-pointer">
+                <i class="fa-brands fa-whatsapp text-base"></i> Or send a message on WhatsApp instead
+            </button>
+        </div>
+    </div>
+
+    <!-- Order / Selected Dishes Drawer (Sends Selected Menu Items to Cafe 82 WhatsApp) -->
+    <div id="order-drawer" class="hidden fixed inset-0 z-50 bg-espresso/70 backdrop-blur-sm flex justify-end">
+        <div class="bg-latte w-full max-w-md h-full flex flex-col justify-between p-6 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-espresso/15">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-espresso">Your Selection</h3>
+                    <p class="text-xs text-espresso/70">Send your list directly to Cafe 82's WhatsApp</p>
+                </div>
+                <button onclick="closeOrderDrawer()" class="w-9 h-9 rounded-full bg-cream hover:bg-espresso hover:text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="order-items-container" class="flex-1 overflow-y-auto py-4 space-y-3">
+                <!-- Items rendered via JS -->
+            </div>
+
+            <div class="pt-4 border-t border-espresso/15 space-y-3">
+                <div class="flex items-center justify-between text-base font-bold text-espresso">
+                    <span>Estimated Total</span>
+                    <span id="order-total-price" class="font-serif text-xl text-terracotta">₹0</span>
+                </div>
+                <input type="text" id="order-customer-name" placeholder="Your Name (optional)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-espresso/15 text-sm focus:outline-none focus:border-terracotta">
+                <button onclick="sendOrderViaWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-whatsapp hover:bg-whatsappDark text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-md cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Send Order Inquiry to WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification Banner -->
+    <div id="toast-notification" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 hidden bg-espresso text-white px-5 py-3 rounded-2xl shadow-warm-lg border border-gold/40 text-sm font-medium flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-gold"></i>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        // Cafe 82 Contact Configuration
+        const CAFE_WHATSAPP_NUMBER = "913335821678"; // +91 33 3582 1678
+        const CAFE_DISPLAY_PHONE = "033 3582 1678";
+
+        // Complete Menu Highlights Data (Curated from Cafe 82 Ballygunge)
+        const menuItems = [
+            {
+                id: 1,
+                name: "Chipotle Paneer Pizza",
+                category: "pizzas",
+                categoryLabel: "Artisanal Pizza",
+                price: 545,
+                badge: "Bestseller",
+                veg: true,
+                desc: "Hand-stretched crust topped with smoky chipotle-marinated cottage cheese, roasted bell peppers, and aged mozzarella."
+            },
+            {
+                id: 2,
+                name: "Farm House Pizza",
+                category: "pizzas",
+                categoryLabel: "Artisanal Pizza",
+                price: 525,
+                badge: "Guest Favorite",
+                veg: true,
+                desc: "Loaded with farm-fresh mushrooms, zucchini, olives, sweet corn, heirloom tomatoes, and herbed tomato passata."
+            },
+            {
+                id: 3,
+                name: "Turkish Pizza Boat Shape",
+                category: "pizzas",
+                categoryLabel: "Artisanal Pizza",
+                price: 595,
+                badge: "Signature",
+                veg: false,
+                desc: "Traditional Mediterranean pide boat baked golden with spiced minced fillings, melted cheese, and fresh herbs."
+            },
+            {
+                id: 4,
+                name: "Calcutta Fish & Chips Bhetki",
+                category: "mains",
+                categoryLabel: "Mains & Classics",
+                price: 675,
+                badge: "Kolkata Classic",
+                veg: false,
+                desc: "Fresh Kolkata Bhetki fillet in a crisp golden batter served with thick-cut seasoned fries and house tartar sauce."
+            },
+            {
+                id: 5,
+                name: "Seared Bhetki Elegance",
+                category: "mains",
+                categoryLabel: "Mains & Classics",
+                price: 725,
+                badge: "Chef Special",
+                veg: false,
+                desc: "Pan-seared local Bhetki fillet finished with lemon butter caper emulsion, wilted greens, and herbed mash."
+            },
+            {
+                id: 6,
+                name: "Chicken Italiano",
+                category: "mains",
+                categoryLabel: "Mains & Pasta",
+                price: 625,
+                badge: "Popular",
+                veg: false,
+                desc: "Herb-crusted chicken breast served in a rich Tuscan sun-dried tomato and parmesan cream reduction."
+            },
+            {
+                id: 7,
+                name: "Genovese Pasta",
+                category: "mains",
+                categoryLabel: "Mains & Pasta",
+                price: 495,
+                badge: "Fresh Pesto",
+                veg: true,
+                desc: "Al dente pasta tossed in fragrant Ligurian basil pesto, toasted pine nuts, extra virgin olive oil, and parmesan."
+            },
+            {
+                id: 8,
+                name: "Crispy Seafood Tempura",
+                category: "bowls",
+                categoryLabel: "Small Plates",
+                price: 585,
+                badge: "Crispy Starter",
+                veg: false,
+                desc: "Light, airy tempura-battered prawns and squid served with sweet chili glaze and roasted sesame dip."
+            },
+            {
+                id: 9,
+                name: "Superfood Quinoa & Avocado Hummus Bowl",
+                category: "bowls",
+                categoryLabel: "Healthy Bowls",
+                price: 485,
+                badge: "Healthy Choice",
+                veg: true,
+                desc: "Tri-color quinoa, whipped avocado hummus, roasted chickpeas, cherry tomatoes, and citrus tahini dressing."
+            },
+            {
+                id: 10,
+                name: "Heirloom Avocado Bocconcini",
+                category: "bowls",
+                categoryLabel: "Small Plates",
+                price: 495,
+                badge: "Artisanal",
+                veg: true,
+                desc: "Creamy fresh bocconcini pearls layered with ripe Hass avocado, heirloom tomatoes, and aged balsamic glaze."
+            },
+            {
+                id: 11,
+                name: "Velvety Broccoli & Aged Parmesan Soup",
+                category: "bowls",
+                categoryLabel: "Artisanal Soup",
+                price: 410,
+                badge: "Warm Comfort",
+                veg: true,
+                desc: "Slow-simmered roasted broccoli velouté enriched with aged parmesan shavings and toasted garlic crostini."
+            },
+            {
+                id: 12,
+                name: "Vietnamese Coffee",
+                category: "coffee",
+                categoryLabel: "Specialty Coffee",
+                price: 410,
+                badge: "Must Try",
+                veg: true,
+                desc: "Bold dark-roast Robusta slow-dripped over sweet condensed milk, served hot or over crystal ice."
+            },
+            {
+                id: 13,
+                name: "Cappuccino Coffee",
+                category: "coffee",
+                categoryLabel: "Specialty Coffee",
+                price: 400,
+                badge: "Classic",
+                veg: true,
+                desc: "Double shot of single-origin Arabica espresso topped with silky steamed milk micro-foam."
+            },
+            {
+                id: 14,
+                name: "Brownie with Ice Cream",
+                category: "desserts",
+                categoryLabel: "Desserts",
+                price: 435,
+                badge: "Indulgent",
+                veg: true,
+                desc: "Warm, fudgy Belgian dark chocolate brownie topped with Madagascar vanilla bean ice cream and hot chocolate sauce."
+            },
+            {
+                id: 15,
+                name: "Artisanal Herbal & Classic Shisha",
+                category: "desserts",
+                categoryLabel: "Shisha Lounge",
+                price: 950,
+                badge: "Lounge Signature",
+                veg: true,
+                desc: "Smooth, aromatic premium shisha blends prepared by our lounge specialists. Ask on WhatsApp for today's flavors."
+            }
+        ];
+
+        // Cart / Order Inquiry State
+        let orderCart = [];
+
+        // Initialize Menu on Load
+        document.addEventListener("DOMContentLoaded", () => {
+            renderMenu("all");
+            // Set default date to today in reservation form
+            const dateInput = document.getElementById("res-date");
+            if (dateInput) {
+                const today = new Date().toISOString().split("T")[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+        });
+
+        // Render Menu Cards
+        function renderMenu(category) {
+            const grid = document.getElementById("menu-grid");
+            const filtered = category === "all" ? menuItems : menuItems.filter(item => item.category === category);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl p-6 shadow-warm border border-espresso/10 hover:border-terracotta/40 transition flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-cream text-espresso/80">
+                                <span class="w-2 h-2 rounded-full ${item.veg ? 'bg-green-600' : 'bg-red-600'}"></span>
+                                ${item.categoryLabel}
+                            </span>
+                            <span class="text-[11px] font-semibold text-terracotta bg-terracotta/10 px-2.5 py-1 rounded-full">
+                                ${item.badge}
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-xl font-bold text-espresso group-hover:text-terracotta transition">
+                            ${item.name}
+                        </h3>
+                        <p class="text-xs sm:text-sm text-espresso/70 mt-2 leading-relaxed">
+                            ${item.desc}
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-espresso/10 flex items-center justify-between">
+                        <span class="font-serif text-xl font-bold text-espresso">₹${item.price}</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="quickInquireDish('${item.name.replace(/'/g, "\\'")}')" class="p-2.5 rounded-xl bg-whatsapp/15 hover:bg-whatsapp text-whatsappDark hover:text-white transition cursor-pointer" title="Ask about this dish on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                            </button>
+                            <button onclick="addToOrder(${item.id})" class="px-4 py-2 rounded-xl bg-espresso hover:bg-terracotta text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Add</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Filter Menu Tabs
+        function filterMenu(category) {
+            document.querySelectorAll(".menu-tab").forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove("bg-white", "text-espresso", "border", "border-espresso/10");
+                    btn.classList.add("bg-espresso", "text-white", "shadow-sm");
+                } else {
+                    btn.classList.add("bg-white", "text-espresso", "border", "border-espresso/10");
+                    btn.classList.remove("bg-espresso", "text-white", "shadow-sm");
+                }
+            });
+            renderMenu(category);
+        }
+
+        // Open WhatsApp with Pre-filled Message
+        function launchWhatsApp(messageText) {
+            const encoded = encodeURIComponent(messageText);
+            const waUrl = `https://wa.me/${CAFE_WHATSAPP_NUMBER}?text=${encoded}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
+
+        // Full Reservation & Message Form Submit
+        function submitReservationWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById("res-name").value.trim();
+            const phone = document.getElementById("res-phone").value.trim();
+            const date = document.getElementById("res-date").value;
+            const time = document.getElementById("res-time").value;
+            const guests = document.getElementById("res-guests").value;
+            const seating = document.querySelector('input[name="seating"]:checked').value;
+            const notes = document.getElementById("res-notes").value.trim();
+
+            const fullText = `Hello Cafe 82 - Best Cafe In Ballygunge! ✨\n\nI would like to make a booking / inquiry:\n• *Name:* ${name}\n• *Phone:* ${phone}\n• *Date:* ${date}\n• *Time:* ${time}\n• *Guests:* ${guests}\n• *Preference:* ${seating}${notes ? `\n• *Message:* ${notes}` : ""}\n\nPlease confirm availability. Thank you!`;
+            showToast("Redirecting to Cafe 82 WhatsApp...");
+            launchWhatsApp(fullText);
+        }
+
+        // Floating WhatsApp Chat Widget Controls
+        function toggleWhatsAppWidget(forceOpen = null) {
+            const box = document.getElementById("wa-chat-box");
+            if (forceOpen === true) {
+                box.classList.remove("hidden");
+                document.getElementById("floating-wa-input").focus();
+            } else if (forceOpen === false) {
+                box.classList.add("hidden");
+            } else {
+                box.classList.toggle("hidden");
+                if (!box.classList.contains("hidden")) {
+                    document.getElementById("floating-wa-input").focus();
+                }
+            }
+        }
+
+        function fillQuickWa(text) {
+            const input = document.getElementById("floating-wa-input");
+            input.value = text;
+            input.focus();
+        }
+
+        function sendFloatingWhatsApp(e) {
+            e.preventDefault();
+            const input = document.getElementById("floating-wa-input");
+            const text = input.value.trim();
+            if (!text) return;
+            showToast("Sending message to Cafe 82 WhatsApp...");
+            launchWhatsApp(`Hi Cafe 82 Ballygunge! ${text}`);
+            input.value = "";
+        }
+
+        function quickInquireDish(dishName) {
+            launchWhatsApp(`Hi Cafe 82 Ballygunge! I'd like to order / ask about *${dishName}*.`);
+        }
+
+        // Order Selection Drawer Functions
+        function addToOrder(itemId) {
+            const item = menuItems.find(m => m.id === itemId);
+            if (!item) return;
+            const existing = orderCart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                orderCart.push({ ...item, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Added "${item.name}" to your WhatsApp list`);
+        }
+
+        function updateItemQty(itemId, delta) {
+            const index = orderCart.findIndex(c => c.id === itemId);
+            if (index === -1) return;
+            orderCart[index].qty += delta;
+            if (orderCart[index].qty <= 0) {
+                orderCart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = orderCart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = orderCart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            const navBadge = document.getElementById("nav-cart-badge");
+            const mobBadge = document.getElementById("mobile-cart-badge");
+            const bannerCount = document.getElementById("banner-cart-count");
+
+            bannerCount.textContent = totalQty;
+            if (totalQty > 0) {
+                navBadge.textContent = totalQty;
+                navBadge.classList.remove("hidden");
+                mobBadge.textContent = totalQty;
+                mobBadge.classList.remove("hidden");
+            } else {
+                navBadge.classList.add("hidden");
+                mobBadge.classList.add("hidden");
+            }
+
+            const container = document.getElementById("order-items-container");
+            const totalEl = document.getElementById("order-total-price");
+            totalEl.textContent = `₹${totalPrice.toLocaleString("en-IN")}`;
+
+            if (orderCart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-espresso/60 space-y-2">
+                        <i class="fa-solid fa-mug-hot text-3xl text-gold"></i>
+                        <p class="font-medium text-sm">Your selection list is empty.</p>
+                        <p class="text-xs">Add items from the menu to send an order or pre-booking list via WhatsApp.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = orderCart.map(item => `
+                    <div class="bg-white p-3.5 rounded-2xl border border-espresso/10 flex items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-sm text-espresso">${item.name}</h4>
+                            <p class="text-xs text-terracotta font-semibold">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</p>
+                        </div>
+                        <div class="flex items-center gap-2 bg-cream rounded-xl p-1">
+                            <button onclick="updateItemQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white text-espresso font-bold text-xs shadow-sm cursor-pointer">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateItemQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white text-espresso font-bold text-xs shadow-sm cursor-pointer">+</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+        }
+
+        function openOrderDrawer() {
+            updateCartUI();
+            document.getElementById("order-drawer").classList.remove("hidden");
+        }
+
+        function closeOrderDrawer() {
+            document.getElementById("order-drawer").classList.add("hidden");
+        }
+
+        function sendOrderViaWhatsApp() {
+            if (orderCart.length === 0) {
+                showToast("Please add at least one item first!");
+                return;
+            }
+            const custName = document.getElementById("order-customer-name").value.trim();
+            const lines = orderCart.map(i => `• ${i.name} (x${i.qty}) — ₹${i.price * i.qty}`).join("\n");
+            const total = orderCart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+            const msg = `Hello Cafe 82 Ballygunge! 🍽️\n${custName ? `*Name:* ${custName}\n` : ""}I would like to order / inquire about these items:\n\n${lines}\n\n*Estimated Total:* ₹${total.toLocaleString("en-IN")}\n\nPlease confirm availability!`;
+            launchWhatsApp(msg);
+        }
+
+        // Call Modal & Phone Copy Helpers
+        function openCallModal() {
+            document.getElementById("call-modal").classList.remove("hidden");
+        }
+
+        function closeCallModal() {
+            document.getElementById("call-modal").classList.add("hidden");
+        }
+
+        function copyPhoneNumber() {
+            const tempInput = document.createElement("input");
+            tempInput.value = CAFE_DISPLAY_PHONE;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`Copied ${CAFE_DISPLAY_PHONE} to clipboard!`);
+        }
+
+        // Mobile Navigation Toggle
+        function toggleMobileMenu() {
+            document.getElementById("mobile-menu").classList.toggle("hidden");
+        }
+
+        // Share Cafe Info
+        function shareCafe() {
+            const shareText = "Cafe 82 - Best Cafe In Ballygunge | 60B, Pankaj Mullick Sarani, Kolkata 700029 | Call/WhatsApp: 033 3582 1678";
+            const tempInput = document.createElement("input");
+            tempInput.value = shareText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast("Cafe 82 details copied to share!");
+        }
+
+        // Non-blocking Toast Message
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast-notification");
+            const msgEl = document.getElementById("toast-message");
+            msgEl.textContent = message;
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
